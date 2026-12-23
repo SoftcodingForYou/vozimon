@@ -1,4 +1,4 @@
-// Playing by voice ("Jugar con la voz", off until a grown-up switches it on in Ajustes). While a game
+// Playing by voice ("Jugar con la voz", off until a grown-up switches it on in Ajustes → Experimental). While a game
 // is open, one recogniser listens all the time for the words of the screen on top («mapa»,
 // «atacar», «cerrar»...) or a Vozimón's name. Screens say what they understand with useVoice(),
 // layered like useInput(): only the top one is asked. The music keeps playing; reading a name out
@@ -7,7 +7,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { WORD_MATCH, bestName, wordScore } from '../game/reading';
 import { getSpecies } from '../game/creatures';
-import { LANGS, getLocalLang, micClaimed, noteFailed, noteWorked, onMicClaims, recognizer, type Rec, type RecEvent } from './recognizer';
+import { LANGS, getLocalLang, micClaimed, noteFailed, noteHeard, onMicClaims, recognizer, type Rec, type RecEvent } from './recognizer';
 import { meterMic, micNoticed } from './micLevel';
 
 /** The words each command answers to (sound-alike forms count too, see wordScore). */
@@ -65,7 +65,7 @@ function store<T>(initial: T) {
 const stateStore = store<VoiceState>('off');
 const heardStore = store<{ text: string; n: number } | null>(null);
 
-let enabled = false; // Ajustes → Jugar con la voz
+let enabled = false; // Ajustes → Experimental → Jugar con la voz
 let sessions = 0; // open game screens (useVoiceSession)
 let rec: Rec | null = null;
 let consumed = 0; // results of the current recognition already used (each one acts once)
@@ -221,7 +221,7 @@ function failed(err: string, local: boolean) {
 
 function results(e: RecEvent) {
   failures = 0;
-  noteWorked();
+  noteHeard();
   micNoticed('words');
   if (stateStore.get() === 'error') stateStore.set('listening');
   const from = Math.max(e.resultIndex ?? 0, consumed);
@@ -291,7 +291,7 @@ if (typeof window !== 'undefined') {
 
 // ------------------------------------------------------------------ public API
 
-/** Ajustes → Jugar con la voz. */
+/** Ajustes → Experimental → Jugar con la voz. */
 export function setVoiceEnabled(on: boolean) {
   if (on === enabled) return;
   enabled = on;

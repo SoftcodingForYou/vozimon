@@ -11,8 +11,11 @@ import {
   claimMic,
   findLocalLang,
   getLocalLang,
+  hasHeard,
+  isApple,
   lastListenError,
   noteFailed,
+  noteHeard,
   noteWorked,
   recognizer,
   setLocalLang,
@@ -59,15 +62,8 @@ async function installPack(again = false): Promise<void> {
  * asks for the microphone now, while the grown-up is there, and fetches the on-device pack.
  */
 export async function prepareListening(): Promise<void> {
-  const mic = (async () => {
-    try {
-      const s = await navigator.mediaDevices?.getUserMedia({ audio: true });
-      s?.getTracks().forEach((t) => t.stop());
-    } catch {
-      // denied or no microphone: the game falls back to a grown-up's ✓
-    }
-  })();
-  await Promise.all([mic, installPack()]);
+  // denied or no microphone: the game falls back to a grown-up's ✓
+  await Promise.all([askMicrophone(), installPack()]);
 }
 
 /**
@@ -132,7 +128,7 @@ export function listenFor(id: number, misses: number, onHearing?: () => void): {
     r.onspeechend = () => rec === r && micNoticed('quiet');
     r.onresult = (e) => {
       if (rec !== r) return;
-      noteWorked();
+      noteHeard();
       micNoticed('words');
       const best: string[] = [];
       for (let i = 0; i < e.results.length; i++) {
@@ -228,6 +224,7 @@ export interface ListenCheck {
   pack: PackState;
   online: boolean;
   lastError: string | null;
+  untested?: boolean; // Apple: only a test shows whether Siri or Dictation is on
 }
 
 /** ok: ready · setup: a grown-up can fix something · none: this browser can't listen. */
@@ -238,9 +235,16 @@ export function listenStatus(c: ListenCheck): ListenStatus {
   if (c.mic !== 'granted' && c.mic !== 'unknown') return 'setup';
   if (c.pack === 'downloadable' || c.pack === 'downloading') return 'setup';
   if (c.pack !== 'local' && !c.online) return 'setup';
-  if (c.lastError) return 'setup';
+  if (c.lastError || c.untested) return 'setup';
   return 'ok';
 }
+
+/** What asking for the microphone showed on this visit (the browser's own answer can be less clear). */
+let asked: 'granted' | 'none' | null = null;
+if (typeof navigator !== 'undefined')
+  navigator.mediaDevices?.addEventListener?.('devicechange', () => {
+    if (asked === 'none') asked = null; // perhaps one was plugged in
+  });
 
 async function micState(): Promise<MicState> {
   const md = typeof navigator !== 'undefined' ? navigator.mediaDevices : undefined;
@@ -264,6 +268,9 @@ async function micState(): Promise<MicState> {
     // can't list devices
   }
   if (perm === 'granted') return inputs && !inputs.length ? 'none' : 'granted';
+  if (asked === 'none') return 'none';
+  // Safari can say "prompt" again although it was allowed
+  if (isApple() && (asked === 'granted' || hasHeard())) return 'granted';
   if (perm === 'prompt') return 'prompt';
   if (inputs?.some((d) => d.label)) return 'granted'; // labels only show once the microphone is allowed
   return 'unknown';
@@ -301,6 +308,7 @@ export async function checkListening(): Promise<ListenCheck> {
     pack,
     online: typeof navigator === 'undefined' || navigator.onLine !== false,
     lastError: lastListenError(),
+    untested: browser && isApple() && !hasHeard(),
   };
 }
 
@@ -309,8 +317,11 @@ export async function askMicrophone(): Promise<boolean> {
   try {
     const s = await navigator.mediaDevices?.getUserMedia({ audio: true });
     s?.getTracks().forEach((t) => t.stop());
+    if (s) asked = 'granted';
     return !!s;
-  } catch {
+  } catch (e) {
+    // no microphone at all: Safari calls it OverconstrainedError, the others NotFoundError
+    asked = ['NotFoundError', 'OverconstrainedError'].includes((e as Error)?.name) ? 'none' : null;
     return false;
   }
 }
@@ -369,7 +380,7 @@ export function probeListening(): {
     rec.onspeechend = () => r === rec && micNoticed('quiet');
     rec.onresult = (e) => {
       if (r !== rec) return;
-      noteWorked();
+      noteHeard();
       micNoticed('words');
       const parts: string[] = [];
       for (let i = 0; i < e.results.length; i++) if (e.results[i][0]?.transcript) parts.push(e.results[i][0].transcript.trim());

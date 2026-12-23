@@ -75,19 +75,23 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
   key, never the action button), E = Vozidex, T = type chart ("Tipos", who is very effective
   against whom) and M = world map. Every button answers to exactly one key (no extra fallback
   keys); the only exception is typing a name, where Intro confirms, Esc goes back and Retroceso
-  erases (letter keys write letters there). All keys can be changed in Ajustes → Avanzado → Teclas. On-screen hints always show
+  erases (letter keys write letters there). All keys can be changed in Ajustes → Teclas. On-screen hints always show
   the key the player chose (or round buttons when playing by touch: ✓ for A, ✗ for B, ☰/E/T/M; a gamepad shows A/B); the HUD
   shows Menú, Vozidex, Tipos and Mapa stacked top-right and they can be tapped. The in-game menu only
   manages the game and its settings (Ajustes, Salir, Seguir); the Vozidex has its own shortcut. Touch D-pad + ✓ (A, green) / ✗ (B, red)
   buttons on tablets/phones — no letters, they confuse young children; gamepads also work.
-- Ajustes has two levels. The standard list: Micrófono (the setup check, in red while a voice
-  feature is on and it isn't ready), Leer en voz alta, Jugar con la voz, Música, Sonidos, Avanzado,
-  Volver. Avanzado: Letra, Mayúsculas, Teclas, Pantalla completa, Volver (B goes back up).
-- Reading: Ajustes → Avanzado → Letra switches between the clear "Fina" font (Andika, made for beginning
-  readers; the default) and the retro "Píxel" font, and Avanzado → Mayúsculas shows every text in
+- Ajustes starts with Micrófono (the setup check; always the first item, since the game depends on it;
+  red while a voice feature is on and listening isn't ready). Below it, categories with their own page
+  (B goes back up):
+  - Pantalla: Letra, Mayúsculas, Pantalla completa. Sonido: Música, Sonidos.
+  - Ejercicio de lectura: Leer en voz alta.
+  - Teclas (opens the key bindings directly).
+  - Experimental, with "(podría no funcionar)" in red (features still being tried out): Jugar con la voz.
+- Reading: Ajustes → Pantalla → Letra switches between the clear "Fina" font (Andika, made for beginning
+  readers; the default) and the retro "Píxel" font, and Pantalla → Mayúsculas shows every text in
   capitals (default off). The goal is to teach reading, especially the creature names, so names
   are never cut off: they shrink to fit (`FitText` in `ui.tsx`).
-- Reading names out loud (Ajustes → "Leer en voz alta", `Settings.reading`, **on by default**;
+- Reading names out loud (Ajustes → Ejercicio de lectura → "Leer en voz alta", `Settings.reading`, **on by default**;
   switching it back on shows a confirmation for grown-ups): every known (seen or caught) creature's
   Vozidex page (also the new one after a first catch) has a "🎤 Leer" button. Until the name was read once it is
   selected (Action reads); afterwards Action does the usual and the button is chosen with up/down
@@ -127,8 +131,13 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
   "Este navegador no escucha" while a voice feature is on and listening isn't ready, else "Micrófono:
   listo". It and Ajustes → Micrófono always open the check, which offers "Dar permiso", "Descargar
   voz" and a "Probar" test. It also opens right after reading or playing by voice is switched on.
+  Safari (`isApple` in `recognizer.ts`) needs Siri or Dictation switched on, which a page can't ask, and may
+  report the permission as "prompt" again after it was given: there the check is only ready once words
+  were really heard (`noteHeard`, `vozimon.voz.oido.v1`; `untested` until then). `service-not-allowed`
+  there means Siri/Dictation is off, or an Apple browser other than Safari. No microphone at all
+  (e.g. a Mac mini) shows when asking for it: `NotFoundError`, in Safari `OverconstrainedError`.
   Child-facing texts here stay a word or two: the children are just learning to read.
-- Playing by voice (Ajustes → "Jugar con la voz", `Settings.voice`, **off by default**; switching it
+- Playing by voice (Ajustes → Experimental → "Jugar con la voz", `Settings.voice`, **off by default**; switching it
   on asks a grown-up to confirm, then the mic check opens). While a game is open, one continuous
   recogniser (`system/voice.ts`) listens for the words of the screen on top; screens register them
   with `useVoice(spec, layer, active)`, layered like `useInput` (only the top one is asked; words
@@ -202,7 +211,7 @@ apple-touch-icon, `manifest.webmanifest` icons), because Vite only serves that f
   WorldView, Battle, AttackFx (signature attack effects + KO stars; shapes in `fxParticles.tsx`),
   AttackShowcase (`?demo=attacks`, seekable for recording), CreaturePicker, Dex, ReadAloud
   (reading a name out loud), TypeChart,
-  WorldMapView, SettingsPanel (standard + Avanzado), SpeechCheck (mic setup check), KeyBindingsPanel,
+  WorldMapView, SettingsPanel (categories and their pages), SpeechCheck (mic setup check), KeyBindingsPanel,
   TouchControls, shared `ui.tsx` (Menu with optional `voice`, TextBox, KeyCap hints, type badges with
   icons, VoiceMic / VoiceBadge / VoiceHeard).
 

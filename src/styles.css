@@ -3487,3 +3487,12 @@ body {
 .opt.mic-need.sel {
   color: #a81e14;
 }
+/* a warning after an option's label, e.g. "Experimental (podría no funcionar)" */
+.opt-warn {
+  font-size: 0.7em;
+  white-space: nowrap;
+  color: var(--bad);
+}
+.opt.sel .opt-warn {
+  color: #a81e14;
+}

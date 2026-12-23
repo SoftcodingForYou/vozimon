@@ -80,10 +80,10 @@ browser, on desktop, tablet and phone.
 | **T** | tabla de tipos (¿quién gana a quién?) |
 | **M** | mapa |
 
-- Cada acción tiene una sola tecla, y todas se pueden cambiar en *Ajustes → Avanzado → Teclas*; las pistas en pantalla muestran siempre la tecla elegida. Al escribir el nombre, *Intro* confirma y *Esc* vuelve.
+- Cada acción tiene una sola tecla, y todas se pueden cambiar en *Ajustes → Teclas*; las pistas en pantalla muestran siempre la tecla elegida. Al escribir el nombre, *Intro* confirma y *Esc* vuelve.
 - En tablets y teléfonos aparecen flechas y botones ✓ (aceptar) / ✗ (volver) en pantalla; «Menú», «Vozidex», «Tipos» y «Mapa» se tocan en la esquina. También funcionan los mandos (gamepads).
-- *Ajustes* muestra lo más usado (micrófono, leer en voz alta, jugar con la voz, música y sonidos); lo demás está en *Ajustes → Avanzado*.
-- Para aprender a leer: *Ajustes → Avanzado → Letra* elige entre la letra «Fina» (clara, pensada para quien empieza a leer) y la letra «Píxel», y *Avanzado → Mayúsculas* lo escribe todo en mayúsculas.
+- *Ajustes* empieza por el *Micrófono* (comprobar que el juego puede escuchar) y tiene categorías: *Pantalla* (letra, mayúsculas, pantalla completa), *Sonido* (música y sonidos), *Ejercicio de lectura* (leer en voz alta), *Teclas* y *Experimental* (jugar con la voz; podría no funcionar).
+- Para aprender a leer: *Ajustes → Pantalla → Letra* elige entre la letra «Fina» (clara, pensada para quien empieza a leer) y la letra «Píxel», y *Pantalla → Mayúsculas* lo escribe todo en mayúsculas.
 
 ### 🎤 Leer en voz alta
 
@@ -99,15 +99,17 @@ Safari, tablets y teléfonos muestra por pasos si oye algo, una voz o palabras.
 
 Funciona en Chrome, Edge y Safari; donde no se puede escuchar (Firefox, sin permiso para el
 micrófono) un adulto confirma con «Lo leyó bien». El navegador puede enviar la voz a Google o Apple
-para entenderla; se puede apagar en *Ajustes → Leer en voz alta*.
+para entenderla; se puede apagar en *Ajustes → Ejercicio de lectura → Leer en voz alta*.
 
 Antes de jugar, el juego comprueba si puede escuchar: si falta algo (permiso para el micrófono, la
 voz en español del navegador…), la lista de partidas lo pide en rojo («¡Configura el micrófono!») y
 *Micrófono* abre la comprobación, con «Dar permiso», «Descargar voz» y «Probar».
+En iPhone, iPad y Safari para Mac hay que tener encendido Siri o Dictado. Los Mac sin micrófono
+(como el Mac mini) necesitan uno externo.
 
 ### 🗣️ Jugar con la voz
 
-Con *Ajustes → Jugar con la voz* (apagado al empezar; lo enciende un adulto) se juega hablando:
+Con *Ajustes → Experimental → Jugar con la voz* (apagado al empezar; lo enciende un adulto) se juega hablando:
 
 - En el mundo: «mapa», «Vozidex» y «tipos» los abren; «cerrar», «cancelar» o «volver» los cierran.
 - En los combates las opciones salen grandes abajo: «atacar», «cambiar» o «huir». Para elegir quién

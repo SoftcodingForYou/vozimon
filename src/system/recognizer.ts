@@ -53,6 +53,17 @@ export const recognizer = (): RecCtor | null => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 };
 
+/**
+ * Safari and the other WebKit browsers: Apple's recogniser, which needs Siri or Dictation switched on
+ * (a page can't ask whether it is), and a microphone permission that may read "prompt" again after it was given.
+ */
+export const isApple = (ua = typeof navigator === 'undefined' ? '' : navigator.userAgent) =>
+  /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && /AppleWebKit/.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua));
+
+/** An Apple browser other than Safari (Chrome on an iPhone, DuckDuckGo...): Apple often refuses its recogniser there. */
+export const isAppleNotSafari = (ua = typeof navigator === 'undefined' ? '' : navigator.userAgent) =>
+  isApple(ua) && /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo|Ddg\//.test(ua);
+
 /** Can this browser listen at all? (If not, a grown-up confirms the reading instead.) */
 export const canListen = () => !!recognizer();
 
@@ -85,6 +96,7 @@ void findLocalLang();
 // ------------------------------------------------------------------ what failed last time
 
 const FAIL_KEY = 'vozimon.voz.v1';
+const HEARD_KEY = 'vozimon.voz.oido.v1';
 
 /** The last time listening failed on this device (kept until it works again), e.g. 'network'. */
 export function lastListenError(): string | null {
@@ -97,6 +109,7 @@ export function lastListenError(): string | null {
 export function noteFailed(err: string) {
   try {
     localStorage.setItem(FAIL_KEY, err);
+    localStorage.removeItem(HEARD_KEY);
   } catch {
     // no storage: the check just won't remember it
   }
@@ -106,6 +119,23 @@ export function noteWorked() {
     localStorage.removeItem(FAIL_KEY);
   } catch {
     // no storage
+  }
+}
+
+/** Words were really understood here (silence doesn't prove anything): permission, microphone and service all work. */
+export function noteHeard() {
+  noteWorked();
+  try {
+    localStorage.setItem(HEARD_KEY, '1');
+  } catch {
+    // no storage
+  }
+}
+export function hasHeard(): boolean {
+  try {
+    return localStorage.getItem(HEARD_KEY) === '1';
+  } catch {
+    return false;
   }
 }
 

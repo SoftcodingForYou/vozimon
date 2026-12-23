@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getSpecies } from '../game/creatures';
 import { syllables } from '../game/reading';
 import { canListen, heardLastTime, listenFor } from '../system/listen';
+import { isAppleNotSafari, isApple, lastListenError } from '../system/recognizer';
 import { useInput } from '../system/input';
 import { sfx } from '../system/audio';
 import { Menu, LAYER, FitText, MicIcon, MicOffIcon, StarIcon, CheckMark, CrossMark, useMicLevel } from './ui';
@@ -15,6 +16,8 @@ const DEBUG = typeof location !== 'undefined' && new URLSearchParams(location.se
 const NO_MIC_NOTE = {
   browser: 'Este navegador no escucha. Usa Chrome, Edge o Safari.',
   denied: 'Falta el permiso para usar el micrófono.',
+  siri: 'Un adulto debe encender Siri o Dictado en los Ajustes.',
+  safari: 'Aquí no se puede escuchar. Abre el juego en Safari.',
   broken: 'El micrófono no funciona ahora.',
 };
 
@@ -69,7 +72,8 @@ export function ReadAloud({ id, onRead, onSkip, onClose, closeAfter = 0 }: Props
         setMisses((m) => m + 1);
         setPhase('again');
       } else {
-        setNoMic(r === 'denied' ? 'denied' : 'broken');
+        const refused = r === 'denied' && isApple() && lastListenError() === 'service-not-allowed';
+        setNoMic(refused ? (isAppleNotSafari() ? 'safari' : 'siri') : r === 'denied' ? 'denied' : 'broken');
         setPhase('adult');
       }
     });

@@ -13,6 +13,17 @@ interface Props {
   layer?: number;
 }
 
+type Page = 'main' | 'screen' | 'sound' | 'reading' | 'experimental';
+const TITLES: Record<Page, string> = {
+  main: 'Ajustes',
+  screen: 'Pantalla',
+  sound: 'Sonido',
+  reading: 'Ejercicio de lectura',
+  experimental: 'Experimental',
+};
+/** An option and what choosing it does. */
+type Item = Opt & { act: () => void };
+
 const yesNo = (on: boolean) => (on ? 'Sí' : 'No');
 
 function toggleFullscreen() {
@@ -26,69 +37,85 @@ function toggleFullscreen() {
 }
 
 /**
- * Ajustes: what grown-ups set most (microphone, reading aloud, playing by voice, music, sounds) and,
- * one level down, "Avanzado" (letters, capitals, keys, full screen).
+ * Ajustes: the microphone first (the game depends on it), then categories with their own pages:
+ * Pantalla (letters, capitals, full screen), Sonido (music, sounds), Ejercicio de lectura (reading
+ * aloud) and Experimental (features still being tried out: playing by voice). Teclas opens the key
+ * bindings.
  */
 export function SettingsPanel({ settings, onChange, onClose, layer = LAYER.dialog }: Props) {
-  const [page, setPage] = useState<'main' | 'advanced'>('main');
-  const [mainStart, setMainStart] = useState(0); // back from Avanzado: that option stays chosen
+  const [page, setPage] = useState<Page>('main');
+  const [mainStart, setMainStart] = useState(0); // back from a category: it stays chosen
   const [keysOpen, setKeysOpen] = useState(false);
   const [ask, setAsk] = useState<'reading' | 'voice' | null>(null); // a grown-up decides about the microphone
   const [micOpen, setMicOpen] = useState(false);
   const [preparing, setPreparing] = useState<Promise<unknown> | undefined>();
   const [check] = useListenCheck(!micOpen); // checked again when the check panel closes
   const status = check ? listenStatus(check) : null;
-  const micMissing = (settings.reading || settings.voice) && status !== null && status !== 'ok';
-
-  const main: Opt[] = [
-    { label: `Micrófono: ${status ? STATUS_TEXT[status] : '…'}`, sub: 'Comprobar que puede escuchar', className: micMissing ? 'mic-need' : undefined },
-    { label: `Leer en voz alta: ${yesNo(settings.reading)}`, sub: 'Leer los nombres al micrófono' },
-    { label: `Jugar con la voz: ${yesNo(settings.voice)}`, sub: 'Decir «atacar», «mapa» o un nombre' },
-    { label: `Música: ${yesNo(settings.music)}` },
-    { label: `Sonidos: ${yesNo(settings.sound)}` },
-    { label: 'Avanzado' }, // letters, capitals, keys, full screen
-    { label: 'Volver' },
-  ];
-  const advanced: Opt[] = [
-    {
-      label: `Letra: ${settings.font === 'pixel' ? 'Píxel' : 'Fina'}`,
-      sub: settings.font === 'pixel' ? 'Letra de videojuego antiguo' : 'Letra clara para aprender a leer',
-    },
-    { label: `Mayúsculas: ${yesNo(settings.upper)}`, sub: settings.upper ? 'TODO EN MAYÚSCULAS' : 'Mayúsculas y minúsculas' },
-    { label: 'Teclas', sub: 'Elige qué tecla hace cada cosa' },
-    { label: 'Pantalla completa' },
-    { label: 'Volver' },
-  ];
+  const micMissing = (settings.reading || settings.voice) && status !== null && status !== 'ok'; // red: a grown-up has to look at it
 
   const openCheck = (pending?: Promise<unknown>) => {
     setPreparing(pending);
     setMicOpen(true);
   };
-  const backToMain = () => {
-    setMainStart(5);
-    setPage('main');
-  };
+  const backToMain = () => setPage('main');
+  const back: Item = { label: 'Volver', act: backToMain };
 
-  const selectMain = (i: number) => {
-    if (i === 0) openCheck();
-    else if (i === 1) {
-      if (settings.reading) onChange({ ...settings, reading: false });
-      else setAsk('reading');
-    } else if (i === 2) {
-      if (settings.voice) onChange({ ...settings, voice: false });
-      else setAsk('voice');
-    } else if (i === 3) onChange({ ...settings, music: !settings.music });
-    else if (i === 4) onChange({ ...settings, sound: !settings.sound });
-    else if (i === 5) setPage('advanced');
-    else onClose();
+  const pages: Record<Page, Item[]> = {
+    main: [
+      {
+        label: `Micrófono: ${status ? STATUS_TEXT[status] : '…'}`,
+        sub: 'Comprobar que puede escuchar',
+        className: micMissing ? 'mic-need' : undefined,
+        act: () => openCheck(),
+      },
+      { label: TITLES.screen, act: () => setPage('screen') },
+      { label: TITLES.sound, act: () => setPage('sound') },
+      { label: TITLES.reading, act: () => setPage('reading') },
+      { label: 'Teclas', act: () => setKeysOpen(true) },
+      {
+        label: TITLES.experimental,
+        after: <> <span className="opt-warn">(podría no funcionar)</span></>,
+        act: () => setPage('experimental'),
+      },
+      { label: 'Volver', act: onClose },
+    ],
+    screen: [
+      {
+        label: `Letra: ${settings.font === 'pixel' ? 'Píxel' : 'Fina'}`,
+        sub: settings.font === 'pixel' ? 'Letra de videojuego antiguo' : 'Letra clara para aprender a leer',
+        act: () => onChange({ ...settings, font: settings.font === 'pixel' ? 'fine' : 'pixel' }),
+      },
+      {
+        label: `Mayúsculas: ${yesNo(settings.upper)}`,
+        sub: settings.upper ? 'TODO EN MAYÚSCULAS' : 'Mayúsculas y minúsculas',
+        act: () => onChange({ ...settings, upper: !settings.upper }),
+      },
+      { label: 'Pantalla completa', act: toggleFullscreen },
+      back,
+    ],
+    sound: [
+      { label: `Música: ${yesNo(settings.music)}`, act: () => onChange({ ...settings, music: !settings.music }) },
+      { label: `Sonidos: ${yesNo(settings.sound)}`, act: () => onChange({ ...settings, sound: !settings.sound }) },
+      back,
+    ],
+    reading: [
+      {
+        label: `Leer en voz alta: ${yesNo(settings.reading)}`,
+        sub: 'Leer los nombres al micrófono',
+        act: () => (settings.reading ? onChange({ ...settings, reading: false }) : setAsk('reading')),
+      },
+      back,
+    ],
+    experimental: [
+      {
+        label: `Jugar con la voz: ${yesNo(settings.voice)}`,
+        sub: 'Decir «atacar», «mapa» o un nombre',
+        act: () => (settings.voice ? onChange({ ...settings, voice: false }) : setAsk('voice')),
+      },
+      back,
+    ],
   };
-  const selectAdvanced = (i: number) => {
-    if (i === 0) onChange({ ...settings, font: settings.font === 'pixel' ? 'fine' : 'pixel' });
-    else if (i === 1) onChange({ ...settings, upper: !settings.upper });
-    else if (i === 2) setKeysOpen(true);
-    else if (i === 3) toggleFullscreen();
-    else backToMain();
-  };
+  const items = pages[page];
 
   const askText =
     ask === 'reading'
@@ -102,16 +129,19 @@ export function SettingsPanel({ settings, onChange, onClose, layer = LAYER.dialo
   return (
     <div className="dialog-backdrop">
       <div className="panel dialog settings">
-        <p className="dialog-title">{page === 'main' ? 'Ajustes' : 'Avanzado'}</p>
+        <p className="dialog-title">{TITLES[page]}</p>
         <Menu
           key={page}
           scroll
-          options={page === 'main' ? main : advanced}
+          options={items}
           initial={page === 'main' ? mainStart : 0}
           layer={layer}
           active={!keysOpen && !ask && !micOpen}
           onBack={page === 'main' ? onClose : backToMain}
-          onSelect={page === 'main' ? selectMain : selectAdvanced}
+          onSelect={(i) => {
+            if (page === 'main') setMainStart(i);
+            items[i]?.act();
+          }}
         />
         <KeyHint>
           <A /> Cambiar &nbsp; <Bb /> Volver

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { askMicrophone, checkListening, installVoicePack, listenStatus, probeListening, type ListenCheck, type ListenStatus } from '../system/listen';
+import { isApple, isAppleNotSafari } from '../system/recognizer';
 import { sfx } from '../system/audio';
 import { Menu, LAYER, KeyHint, A, Bb, MicIcon, MicOffIcon, useMicLevel } from './ui';
 
@@ -21,6 +22,7 @@ export function useListenCheck(enabled = true): [ListenCheck | null, () => void]
     window.addEventListener('focus', refresh);
     window.addEventListener('online', refresh);
     window.addEventListener('offline', refresh);
+    navigator.mediaDevices?.addEventListener?.('devicechange', refresh);
     let perm: PermissionStatus | null = null;
     navigator.permissions
       ?.query({ name: 'microphone' as PermissionName })
@@ -34,6 +36,7 @@ export function useListenCheck(enabled = true): [ListenCheck | null, () => void]
       window.removeEventListener('focus', refresh);
       window.removeEventListener('online', refresh);
       window.removeEventListener('offline', refresh);
+      navigator.mediaDevices?.removeEventListener?.('devicechange', refresh);
       perm?.removeEventListener('change', refresh);
     };
   }, [enabled, refresh]);
@@ -51,6 +54,8 @@ function errorText(err: string): string {
   if (err === 'network')
     return 'El navegador no llegó a su servicio de voz. Descarga la voz en español, revisa internet o usa Chrome, Edge o Safari.';
   if (err === 'not-allowed') return 'El micrófono no tenía permiso.';
+  if (err === 'service-not-allowed' && isAppleNotSafari()) return 'Aquí Apple no deja escuchar: abre el juego en Safari.';
+  if (err === 'service-not-allowed' && isApple()) return 'Enciende Siri o Dictado en los Ajustes del aparato.';
   if (err === 'service-not-allowed') return 'El navegador no deja usar su servicio de voz.';
   if (err === 'audio-capture') return 'El micrófono no funcionó.';
   if (err === 'language-not-supported' || err === 'language-not-available') return 'El navegador no entiende español.';
@@ -87,10 +92,12 @@ function rows(c: ListenCheck): Row[] {
         : c.mic === 'denied'
           ? {
               mark: 'bad',
-              text: 'Micrófono bloqueado: permítelo en el candado junto a la dirección de la página.',
+              text: isApple()
+                ? 'Micrófono bloqueado: permítelo en los ajustes de Safari para esta página.'
+                : 'Micrófono bloqueado: permítelo en el candado junto a la dirección de la página.',
             }
           : c.mic === 'none'
-            ? { mark: 'bad', text: 'No se encontró ningún micrófono.' }
+            ? { mark: 'bad', text: 'No se encontró ningún micrófono: conecta uno.' }
             : { mark: 'warn', text: 'No se sabe si hay permiso: pruébalo.' },
   );
   out.push(
@@ -110,6 +117,7 @@ function rows(c: ListenCheck): Row[] {
                 text: 'Sin internet y sin voz en español instalada.',
               },
   );
+  if (c.untested && !c.lastError) out.push({ mark: 'warn', text: 'Siri o Dictado debe estar encendido: pruébalo.' });
   if (c.lastError)
     out.push({
       mark: 'bad',
