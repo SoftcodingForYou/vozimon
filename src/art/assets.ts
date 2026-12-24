@@ -173,8 +173,8 @@ export function portraitBounds(sp: number): { top: number; cx: number } {
   return b;
 }
 
-export function ballURL(grey = false): string {
-  return cachedURL(grey ? 'ball-grey' : 'ball', () => ballSprite(grey));
+export function ballURL(grey = false, small = false): string {
+  return cachedURL('ball' + (grey ? '-grey' : '') + (small ? '-small' : ''), () => ballSprite(grey, small));
 }
 
 export function avatarURL(avatar: number): string {

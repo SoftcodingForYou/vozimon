@@ -91,7 +91,7 @@ export function Battle({ enc, slot, onSeen, onCaught, onFight, onWin, onEnd, rea
     const animMine = (a: SpriteAnim) => setMineAnim({ a, n: next() });
     const animBall = (a: BallAnim) => setBall({ a, n: next() });
     const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-    /** A message; `ball`: continuing throws the star ball (shown next to the arrow). */
+    /** A message; `ball`: continuing throws the voice ball (shown next to the arrow). */
     const text = (t: string, auto?: number, ball?: boolean) =>
       new Promise<void>((r) =>
         setUi({
@@ -200,7 +200,7 @@ export function Battle({ enc, slot, onSeen, onCaught, onFight, onWin, onEnd, rea
     };
 
     const easyLoop = async () => {
-      if (slot.mode === 'normal') await text('Todavía no tienes Vozimón para luchar. ¡Lanza la bola estrella!');
+      if (slot.mode === 'normal') await text('Todavía no tienes Vozimón para luchar. ¡Lanza la bola de voz!');
       for (;;) {
         const c = await choose('¿Qué hacemos?', [
           { label: 'Lanzar bola', icon: <BallIcon size={voice ? 46 : 30} />, say: SAY.lanzar },
@@ -347,7 +347,7 @@ export function Battle({ enc, slot, onSeen, onCaught, onFight, onWin, onEnd, rea
           sfx('faint');
           animWild('tired');
           // Catching is sure now, so no menu: Action or Cancel throws the ball right away.
-          await text(`¡${wild.name} está K.O.! ¡Lanza la bola estrella!`, undefined, true);
+          await text(`¡${wild.name} está K.O.! ¡Lanza la bola de voz!`, undefined, true);
           await throwBall({ shakes: 3, caught: true });
           return celebrate();
         }

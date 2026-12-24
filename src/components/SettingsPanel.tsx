@@ -39,8 +39,7 @@ function toggleFullscreen() {
 /**
  * Ajustes: the microphone first (the game depends on it), then categories with their own pages:
  * Pantalla (letters, capitals, full screen), Sonido (music, sounds), Ejercicio de lectura (reading
- * aloud) and Experimental (features still being tried out: playing by voice). Teclas opens the key
- * bindings.
+ * aloud) and Experimental (features still being tried out: playing by voice, choosing the keys).
  */
 export function SettingsPanel({ settings, onChange, onClose, layer = LAYER.dialog }: Props) {
   const [page, setPage] = useState<Page>('main');
@@ -71,7 +70,6 @@ export function SettingsPanel({ settings, onChange, onClose, layer = LAYER.dialo
       { label: TITLES.screen, act: () => setPage('screen') },
       { label: TITLES.sound, act: () => setPage('sound') },
       { label: TITLES.reading, act: () => setPage('reading') },
-      { label: 'Teclas', act: () => setKeysOpen(true) },
       {
         label: TITLES.experimental,
         after: <> <span className="opt-warn">(podría no funcionar)</span></>,
@@ -112,6 +110,7 @@ export function SettingsPanel({ settings, onChange, onClose, layer = LAYER.dialo
         sub: 'Decir «atacar», «mapa» o un nombre',
         act: () => (settings.voice ? onChange({ ...settings, voice: false }) : setAsk('voice')),
       },
+      { label: 'Teclas', sub: 'Elige qué tecla hace cada cosa', act: () => setKeysOpen(true) },
       back,
     ],
   };

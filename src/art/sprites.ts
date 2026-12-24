@@ -1,4 +1,4 @@
-// Small hand-drawn sprites: generic overworld creatures, the player and the star ball.
+// Small hand-drawn sprites: generic overworld creatures, the player and the voice ball.
 
 import { fromStrings, flipH, mirrorRows } from './pixel';
 import { darken, hexToRgb, lighten, mix, type PixelImage } from './raster';
@@ -281,33 +281,53 @@ export function playerFrames(av: Avatar): Record<Dir, PixelImage[]> {
   };
 }
 
-// ------------------------------------------------------------------- star ball
+// ------------------------------------------------------------------- voice ball
 
-// The brand's star ball in pixels: ink outline, gold crescent bottom right, a shine top left.
+// The brand's voice ball in pixels: orange over cream (meeting in a wave, never a band), a speech bubble in front.
 const BALL = [
   '................',
   '.....oooooo.....',
-  '...ooyyyyyyoo...',
-  '..oyyhyyyyyyyo..',
-  '.oyyhhyywyyyyYo.',
-  '.oyhhyywwwyyyYo.',
-  'oyyyywwwwwwwyyYo',
-  'oyyyyywwwwwyyyYo',
-  'oyyyyywwwwwyyyYo',
-  'oyyyyywwywwyyYYo',
-  '.oyyyywyyywyyYo.',
-  '.oyyyyyyyyyyYYo.',
-  '..oyyyyyyyyYYo..',
-  '...ooYYYYYYoo...',
+  '...oorrrrrroo...',
+  '..orrhrrrrrrro..',
+  '.orrhhrrrrrrrRo.',
+  '.orhooooooorrRo.',
+  'orrowwwwwwworrRo',
+  'orrowowowoworrRo',
+  'occowwwwwwworrRo',
+  'occcowwoooocccCo',
+  '.occowoccccccCo.',
+  '.occooccccccCCo.',
+  '..occccccccCCo..',
+  '...ooCCCCCCoo...',
   '.....oooooo.....',
   '................',
 ];
 
-export function ballSprite(grey = false): PixelImage {
+// The same ball for small icons: a plain white bubble (outline and dots would turn into a little face).
+const BALL_SMALL = [
+  '................',
+  '.....oooooo.....',
+  '...oorrrrrroo...',
+  '..orrhrrrrrrro..',
+  '.orrhhrrrrrrrRo.',
+  '.orhrwwwwwwrrRo.',
+  'orrrwwwwwwwwrrRo',
+  'orrrwwwwwwwwrrRo',
+  'orrrrwwwwwwrrrRo',
+  'orrrrwwrrrrrrrRo',
+  '.orrrwrrrrrrrRo.',
+  '.occcrrrrccccCo.',
+  '..occccccccCCo..',
+  '...ooCCCCCCoo...',
+  '.....oooooo.....',
+  '................',
+];
+
+export function ballSprite(grey = false, small = false): PixelImage {
   const pal = grey
-    ? { o: '#5a5a6a', y: '#c8c8d0', Y: '#9a9aa8', h: '#e8e8f0', w: '#ffffff' }
-    : { o: '#2a2238', y: '#f8d038', Y: '#e09020', h: '#fffdf4', w: '#ffffff' };
-  return fromStrings(BALL, pal);
+    ? { o: '#5a5a6a', r: '#b0b0bc', R: '#9a9aa8', c: '#dcdce4', C: '#c0c0cc', h: '#e8e8f0', w: '#ffffff' }
+    : { o: '#2a2238', r: '#ff7a3d', R: '#d9541e', c: '#fffdf4', C: '#e0d2ae', h: '#ffd2b8', w: '#ffffff' };
+  return fromStrings(small ? BALL_SMALL : BALL, pal);
 }
 
 export const lightBody = (c: string) => lighten(c, 0.5);

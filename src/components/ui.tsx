@@ -426,7 +426,7 @@ export function TypeBadge({ type, small }: { type: Elem; small?: boolean }) {
 }
 
 export function BallIcon({ size = 24, grey = false }: { size?: number; grey?: boolean }) {
-  return <img className="pix" src={ballURL(grey)} width={size} height={size} alt={grey ? 'no atrapado' : 'atrapado'} draggable={false} />;
+  return <img className="pix" src={ballURL(grey, size < 40)} width={size} height={size} alt={grey ? 'no atrapado' : 'atrapado'} draggable={false} />;
 }
 
 /** The brand's four-pointed sparkle (ink outline), e.g. twinkling in the title sky. */

@@ -41,7 +41,7 @@ browser, on desktop, tablet and phone.
   </tr>
   <tr>
     <td><b>Un mundo abierto</b>: caminos, hierba alta, montañas, playa, volcanes, lago y bosque. Los Vozimón pasean por el mundo y se esconden en la hierba.</td>
-    <td><b>Combates por turnos</b>: un ataque por Vozimón, cada uno con su propia animación y sonido. Si ganas, ¡atrápalo con la bola estrella!</td>
+    <td><b>Combates por turnos</b>: un ataque por Vozimón, cada uno con su propia animación y sonido. Si ganas, ¡atrápalo con la bola de voz!</td>
   </tr>
   <tr>
     <td><img src="docs/screenshots/dex.png" alt="El Vozidex"></td>
@@ -80,9 +80,9 @@ browser, on desktop, tablet and phone.
 | **T** | tabla de tipos (¿quién gana a quién?) |
 | **M** | mapa |
 
-- Cada acción tiene una sola tecla, y todas se pueden cambiar en *Ajustes → Teclas*; las pistas en pantalla muestran siempre la tecla elegida. Al escribir el nombre, *Intro* confirma y *Esc* vuelve.
+- Cada acción tiene una sola tecla, y todas se pueden cambiar en *Ajustes → Experimental → Teclas*; las pistas en pantalla muestran siempre la tecla elegida. Al escribir el nombre, *Intro* confirma y *Esc* vuelve.
 - En tablets y teléfonos aparecen flechas y botones ✓ (aceptar) / ✗ (volver) en pantalla; «Menú», «Vozidex», «Tipos» y «Mapa» se tocan en la esquina. También funcionan los mandos (gamepads).
-- *Ajustes* empieza por el *Micrófono* (comprobar que el juego puede escuchar) y tiene categorías: *Pantalla* (letra, mayúsculas, pantalla completa), *Sonido* (música y sonidos), *Ejercicio de lectura* (leer en voz alta), *Teclas* y *Experimental* (jugar con la voz; podría no funcionar).
+- *Ajustes* empieza por el *Micrófono* (comprobar que el juego puede escuchar) y tiene categorías: *Pantalla* (letra, mayúsculas, pantalla completa), *Sonido* (música y sonidos), *Ejercicio de lectura* (leer en voz alta) y *Experimental* (jugar con la voz y teclas; podría no funcionar).
 - Para aprender a leer: *Ajustes → Pantalla → Letra* elige entre la letra «Fina» (clara, pensada para quien empieza a leer) y la letra «Píxel», y *Pantalla → Mayúsculas* lo escribe todo en mayúsculas.
 
 ### 🎤 Leer en voz alta
@@ -122,8 +122,8 @@ un bocadillo naranja. Mientras está encendido, el micrófono escucha todo el ra
 
 ### Modos
 
-- **Modo normal**: elige un compañero, lucha con tus Vozimón (un ataque cada uno, por turnos) y, si ganas, ¡atrápalo con la bola estrella! Los Vozimón que más luchan salen primero en la lista, con sus victorias / combates en la esquina.
-- **Modo fácil** (por ahora no se ofrece al crear una partida; las partidas fáciles que ya existen siguen funcionando): sin peleas, solo lanza la bola estrella. Cuanto más alto el número en el Vozidex, más difícil es atraparlo.
+- **Modo normal**: elige un compañero, lucha con tus Vozimón (un ataque cada uno, por turnos) y, si ganas, ¡atrápalo con la bola de voz! Los Vozimón que más luchan salen primero en la lista, con sus victorias / combates en la esquina.
+- **Modo fácil** (por ahora no se ofrece al crear una partida; las partidas fáciles que ya existen siguen funcionando): sin peleas, solo lanza la bola de voz. Cuanto más alto el número en el Vozidex, más difícil es atraparlo.
 
 ### Mundos
 

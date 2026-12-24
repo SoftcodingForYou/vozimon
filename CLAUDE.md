@@ -18,8 +18,8 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
     type badge), "Cambiar" and "Huir"; the attack's own name shows when it happens ("¡X usa Y!")
     and stays up until its animation is over (a held caption, `TextBox hold`). Attack names are
     shown with every word capitalised ("Bola De Fuego", `Species.attackName`; `attack` stays the
-    key of its animation recipe). After winning, the star ball ("bola estrella", unlimited) catches it.
-  - **Fácil** (for 4-year-olds): no fights, just throw the star ball (unlimited). The catch chance
+    key of its animation recipe). After winning, the voice ball ("bola de voz", unlimited) catches it.
+  - **Fácil** (for 4-year-olds): no fights, just throw the voice ball (unlimited). The catch chance
     goes down with the Vozidex number (92% → 18%); after breaking free it may run away (5% → 35%).
 - 151 creatures: #145–150 are legendaries living at fixed spots (the world map stars the ones
   still waiting; caught ones simply disappear from it). After a battle that isn't a catch, a
@@ -34,7 +34,7 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
   only then) unlocks everything for that save (`SaveSlot.allUnlocked`, `WorldState.unlockAll`): the
   game behaves as if all 150 were caught (e.g. #151 roams), without adding anything to the Vozidex.
   Typing it again switches it off, leaving only what was really earned.
-- Vozidex: names and portraits stay hidden ("???") until met. Star-ball icon = caught,
+- Vozidex: names and portraits stay hidden ("???") until met. Voice-ball icon = caught,
   eye icon = only seen. Always in Vozidex-number order. Catching a creature for the first time
   shows its new Vozidex page right after "¡X se ha guardado en tu Vozidex!" (Action or Cancel goes
   back to the world; with reading aloud on, only after the name was read). A caught creature's
@@ -43,7 +43,7 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
   battle); the win goes to the one that knocks out the wild creature. The fighter list is sorted
   by fights (most used first; never-used ones follow in Vozidex order), fixed for the whole battle,
   and each card shows wins / fights in its corner. After a K.O. the message itself throws the
-  star ball (Action or Cancel), since catching is certain then: no menu.
+  voice ball (Action or Cancel), since catching is certain then: no menu.
 - Save slots ("partidas"): each new game gets a name, which must be unique (case-insensitive).
   Everything is stored in the browser's `localStorage` and the chosen slot is always overwritten.
   The Vozidex (seen/caught) is saved on every change. The exact game state (player position and
@@ -75,7 +75,7 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
   key, never the action button), E = Vozidex, T = type chart ("Tipos", who is very effective
   against whom) and M = world map. Every button answers to exactly one key (no extra fallback
   keys); the only exception is typing a name, where Intro confirms, Esc goes back and Retroceso
-  erases (letter keys write letters there). All keys can be changed in Ajustes → Teclas. On-screen hints always show
+  erases (letter keys write letters there). All keys can be changed in Ajustes → Experimental → Teclas. On-screen hints always show
   the key the player chose (or round buttons when playing by touch: ✓ for A, ✗ for B, ☰/E/T/M; a gamepad shows A/B); the HUD
   shows Menú, Vozidex, Tipos and Mapa stacked top-right and they can be tapped. The in-game menu only
   manages the game and its settings (Ajustes, Salir, Seguir); the Vozidex has its own shortcut. Touch D-pad + ✓ (A, green) / ✗ (B, red)
@@ -85,8 +85,8 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
   (B goes back up):
   - Pantalla: Letra, Mayúsculas, Pantalla completa. Sonido: Música, Sonidos.
   - Ejercicio de lectura: Leer en voz alta.
-  - Teclas (opens the key bindings directly).
-  - Experimental, with "(podría no funcionar)" in red (features still being tried out): Jugar con la voz.
+  - Experimental, with "(podría no funcionar)" in red (features still being tried out): Jugar con la voz,
+    Teclas (the key bindings).
 - Reading: Ajustes → Pantalla → Letra switches between the clear "Fina" font (Andika, made for beginning
   readers; the default) and the retro "Píxel" font, and Pantalla → Mayúsculas shows every text in
   capitals (default off). The goal is to teach reading, especially the creature names, so names
@@ -180,9 +180,11 @@ classic Game Boy monster-collecting games. All creatures, names, art, sounds and
 
 ## Brand (`brand/`, repo root)
 
-The whole Vozimón brand package: horizontal logo, stacked logo, mark (isotipo), star ball and app
+The whole Vozimón brand package: horizontal logo, stacked logo, mark (isotipo), voice ball and app
 icon in colour / white (`-blanco`) / ink (`-tinta`), as SVG and PNG, square profile pictures and web
-icons. `brand/README.md` says which file is for what. The title screen imports
+icons. The voice ball is orange over cream, meeting in a wave, with a speech bubble in front: keep it
+away from the Poké Ball look (no red and white halves, black band or round button).
+`brand/README.md` says which file is for what. The title screen imports
 `brand/svg/vozimon-logo.svg` directly; the icons the page uses are copies in `public/` (favicon,
 apple-touch-icon, `manifest.webmanifest` icons), because Vite only serves that folder.
 
@@ -194,7 +196,7 @@ apple-touch-icon, `manifest.webmanifest` icons), because Vite only serves that f
   called? + syllables), `rng.ts`.
 - `art/` – `raster.ts` (shape rasterizer with automatic outline/shading), `creatureArt.ts`
   (14 archetypes → 56×56 portraits), `sprites.ts` (hand-drawn 16×16 player, generic creatures,
-  star ball), `assets.ts` (browser image caches).
+  voice ball), `assets.ts` (browser image caches).
 - `world/` – `maps.ts` (`getWorldMap(id)`), `mapgen.ts` (the Estaciones world from `WORLD_SEED`),
   `santiago.ts` (the Santiago world: districts, rivers, landmarks, city blocks), `mapkit.ts` (shared
   generator steps: roads, cliffs/stairs, reachability), `tiles.ts` (terrain, biomes, zones, map ids,

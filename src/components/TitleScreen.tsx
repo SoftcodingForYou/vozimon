@@ -83,7 +83,7 @@ function Title({ onStart: start, warning, onWarning }: { onStart: () => void; wa
       <p className="subtitle">¡Explora, encuentra y atrapa a los 151!</p>
       <div className="title-critters">
         <img className="pix critter k1" src={genericURL(1)} alt="" draggable={false} />
-        <img className="pix title-ball" src={ballURL()} alt="Bola estrella" draggable={false} />
+        <img className="pix title-ball" src={ballURL()} alt="Bola de voz" draggable={false} />
         <img className="pix critter k2" src={genericURL(13)} alt="" draggable={false} />
         <img className="pix critter k3" src={genericURL(45)} alt="" draggable={false} />
       </div>
